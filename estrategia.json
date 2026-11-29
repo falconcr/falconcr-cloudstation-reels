@@ -121,6 +121,12 @@
    "tema": "Spot/Preemptible VMs: hasta 90% más baratas, y cuándo te destruyen la app",
    "formato": "cifra",
    "estilo": "espacio"
+  },
+  {
+   "fecha": "2026-12-01",
+   "tema": "El bucket público que expuso millones de datos, y cómo revisar el tuyo",
+   "formato": "error-solucion",
+   "estilo": "terminal"
   }
  ]
 }
