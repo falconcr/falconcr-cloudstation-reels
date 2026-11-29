@@ -1,0 +1,109 @@
+{
+ "serie": "SEGURIDAD",
+ "pilar": "CLOUD",
+ "estilo": "terminal",
+ "formato": "error-solucion",
+ "escenas": [
+  {
+   "id": "hook",
+   "tipo": "hook",
+   "titulo": "Tu bucket está *público*",
+   "texto": "y no lo sabés",
+   "voz": "Estás dejando tu bucket público en la nube y no lo sabés.",
+   "seg": 4
+  },
+  {
+   "id": "giro",
+   "tipo": "puntos",
+   "titulo": "Verizon, 2017: *millones* expuestos",
+   "texto": "Un bucket de AWS abierto por un proveedor",
+   "claves": [
+    "Nombres y direcciones",
+    "Sin contraseña",
+    "Un ajuste mal puesto"
+   ],
+   "voz": "En 2017, un proveedor de Verizon dejó así un bucket de AWS: datos de millones de clientes abiertos para cualquiera. Y lo peor: no hizo falta ningún hacker.",
+   "seg": 10,
+   "camara": "completa"
+  },
+  {
+   "id": "error1",
+   "tipo": "error",
+   "numero": 1,
+   "titulo": "Lo abriste *un ratito*",
+   "texto": "Para pasarle facturas a un proveedor. Y se quedó así.",
+   "voz": "Uno: lo abriste un ratito para pasarle facturas a un proveedor, y se quedó así.",
+   "seg": 6
+  },
+  {
+   "id": "prueba",
+   "tipo": "terminal",
+   "titulo": "Probalo *sin clave*",
+   "lineas": [
+    "# ¿Se ve sin iniciar sesión?",
+    "$ aws s3 ls s3://facturas-cr",
+    "  --no-sign-request",
+    "factura-0412.pdf",
+    "factura-0413.pdf",
+    "✗ Sin usuario ni clave: público"
+   ],
+   "voz": "Probalo hoy: si podés ver tus archivos sin usuario ni clave, cualquiera puede.",
+   "seg": 6
+  },
+  {
+   "id": "solucion1",
+   "tipo": "solucion",
+   "numero": 1,
+   "titulo": "Bloqueo público en *toda la cuenta*",
+   "texto": "No bucket por bucket: una regla para todos.",
+   "claves": [
+    "AWS: Block Public Access",
+    "GCP: Public Access Prevention"
+   ],
+   "voz": "Activá el bloqueo de acceso público en toda la cuenta, no bucket por bucket.",
+   "seg": 6
+  },
+  {
+   "id": "error2",
+   "tipo": "error",
+   "numero": 2,
+   "titulo": "Creer que nadie *lo encuentra*",
+   "texto": "Hay bots probando nombres de buckets todo el día.",
+   "voz": "Dos: creer que nadie va a adivinar el nombre. Hay bots probando nombres de buckets todo el día.",
+   "seg": 7
+  },
+  {
+   "id": "solucion2",
+   "tipo": "solucion",
+   "numero": 2,
+   "titulo": "Compartí con links que *vencen*",
+   "texto": "URL firmada de 24 horas; el bucket sigue privado.",
+   "claves": [
+    "URL firmada",
+    "Vence sola",
+    "Bucket siempre privado"
+   ],
+   "voz": "Para compartir, usá links firmados que vencen en horas. El bucket sigue privado.",
+   "seg": 6
+  },
+  {
+   "id": "pregunta",
+   "tipo": "pregunta",
+   "titulo": "¿Cuándo revisaste *tus buckets*?",
+   "items": [
+    "Este mes",
+    "Hace años",
+    "Nunca"
+   ],
+   "voz": "¿Cuándo revisaste tus buckets? A, este mes. B, hace años. C, nunca. Dejá tu opinión.",
+   "seg": 6
+  },
+  {
+   "id": "cta",
+   "tipo": "cta",
+   "titulo": "Dejá tu *opinión*",
+   "voz": "En Cloud Station te damos más información. Escribinos por WhatsApp.",
+   "seg": 4
+  }
+ ]
+}
