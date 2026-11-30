@@ -55,9 +55,9 @@
    "uso": "problemas de negocio que alguien le manda a quien decide: costos, caídas, riesgos. Compartidos por mensaje privado"
   },
   "dato-rapido": {
-   "peso": 1,
+   "peso": 0,
    "escenas": "hook → cifra → pregunta opcional → cta",
-   "uso": "EXPERIMENTO noviembre: 1 de cada 3 guiones, 25 a 35 segundos (70 a 90 palabras). Es la única excepción a los 40 a 60 segundos"
+   "uso": "RETIRADO (30-nov-2026): Gerardo pidió videos de alrededor de 1 minuto, con ritmo pausado. No usar."
   }
  },
  "ganchos": [
@@ -75,7 +75,7 @@
   "Algo cambia en pantalla cada 2 o 3 segundos",
   "Una idea por escena, frases cortas",
   "Antes del cta, escena pregunta con 2 o 3 opciones cuando el tema lo permita; en el texto del post pedir comentar concretamente (A, B o C), no solo preguntar",
-  "40 a 60 segundos (salvo el formato dato-rapido); medir con cronómetro: el texto leído suele salir más largo",
+  "50 a 65 segundos, 120 a 150 palabras; cada escena de 5 a 8 segundos para que se lea todo; medir con cronómetro: el texto leído suele salir más largo",
   "Llamado a la acción siempre: dejar la opinión y escribir por WhatsApp para más información. No ofrecer el Diagnóstico gratuito en los reels",
   "Cada pantalla muestra algo concreto de lo que se dice en esa escena (comandos, cajas, cifras pensados para el tema); nunca el ejemplo de relleno de un molde"
  ],

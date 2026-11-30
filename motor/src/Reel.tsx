@@ -6,6 +6,7 @@ import {fade} from '@remotion/transitions/fade';
 import {wipe} from '@remotion/transitions/wipe';
 import {C, F, FPS, TRANS, T, setEstilo, Estilo} from './brand';
 import {guion as guionBase, Escena, SERIE, PILAR, WHATSAPP, ESTILO} from './guion';
+import {Astronauta} from './Astronauta';
 
 type Palabra = {w: string; s: number; e: number};
 export type ReelProps = {voz?: string; camara?: string; estilo?: Estilo; escenas?: Escena[]; tiempos?: {inicio: number; fin: number; palabras?: Palabra[]}[]};
@@ -631,6 +632,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
       </TransitionSeries>
       {props.camara && <Camara props={props} />}
       {props.camara && <Rotulo props={props} />}
+      <Astronauta escenas={g} inicios={inicios(props)} conCamara={!!props.camara} />
       <Header props={props} />
       <Subtitulos props={props} />
       {props.voz && <Audio src={staticFile(props.voz)} />}

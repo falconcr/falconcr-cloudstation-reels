@@ -1,0 +1,17 @@
+{
+ "serie": "AGENTES",
+ "pilar": "IA",
+ "estilo": "espacio",
+ "formato": "versus",
+ "escenas": [
+  {"id": "hook", "tipo": "hook", "titulo": "Mismo modelo. Uno responde *mucho mejor*.", "texto": "Dos agentes de IA, las mismas preguntas", "voz": "Mismo modelo de IA, dos agentes… y uno responde mucho mejor.", "seg": 5},
+  {"id": "giro", "tipo": "versus", "titulo": "La diferencia: las *instrucciones*", "a": {"nombre": "Agente A", "puntos": ["Sin ejemplos", "Contesta lo que sea"]}, "b": {"nombre": "Agente B", "puntos": ["Ejemplos y pasos", "Contesta como tu negocio"]}, "voz": "¿La diferencia? No es la IA. Son las instrucciones que le das a tu agente.", "seg": 6},
+  {"id": "ejemplos", "tipo": "ia", "titulo": "*1.* Mostrale ejemplos", "prompt": "Cliente: ¿Abren el sábado?", "lineas": ["Agente: Sí, de 8 a 12.", "¿Te agendo una cita?"], "etiqueta": "✓ así respondés vos", "voz": "Uno: mostrale ejemplos. Dos o tres preguntas reales de tus clientes, con la respuesta que vos darías.", "seg": 7},
+  {"id": "tono", "tipo": "puntos", "titulo": "Copia tu *tono* y tu formato", "texto": "Así contesta igual que tu negocio, aunque la pregunta sea nueva.", "claves": ["Corto", "Amable", "Ofrece agendar"], "voz": "Así copia tu tono y tu formato: corto, amable y siempre ofreciendo agendar.", "seg": 6},
+  {"id": "pasos", "tipo": "puntos", "titulo": "*2.* Pedile que piense en pasos", "texto": "Antes de contestar. En inglés le dicen *chain-of-thought*.", "claves": ["Pensar primero", "Responder después"], "voz": "Dos: pedile que piense en pasos antes de contestar.", "seg": 5},
+  {"id": "tres", "tipo": "checklist", "titulo": "Los *3 pasos* de tu agente", "items": ["Entender qué pide", "Revisar tus reglas", "Responder"], "voz": "Primero entender qué pide el cliente, después revisar tus reglas, y al final responder.", "seg": 6},
+  {"id": "cuando", "tipo": "versus", "titulo": "¿Cuál usar *y cuándo*?", "a": {"nombre": "Ejemplos", "puntos": ["Estilo fijo", "Preguntas que se repiten"]}, "b": {"nombre": "Pasos", "puntos": ["Reglas que se cruzan", "Horarios, precios, devoluciones"]}, "voz": "Ejemplos, cuando querés un estilo fijo. Pasos, cuando hay reglas que se cruzan, como horarios, precios o devoluciones.", "seg": 8},
+  {"id": "pregunta", "tipo": "pregunta", "titulo": "¿Qué le falta a *tu agente*?", "items": ["Ejemplos", "Pensar en pasos", "Todavía no tengo agente"], "voz": "¿Qué le falta a tu agente? A, ejemplos. B, pensar en pasos. C, todavía no tengo agente. Dejá tu opinión.", "seg": 8},
+  {"id": "cta", "tipo": "cta", "titulo": "Dejá tu *opinión*", "voz": "En Cloud Station te damos más información. Escribinos por WhatsApp.", "seg": 5}
+ ]
+}
