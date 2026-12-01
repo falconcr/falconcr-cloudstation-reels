@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-01",
+ "actualizado": "2026-12-01",
  "nota": "La tarea mensual de tendencias actualiza este archivo. La tarea de guiones lo lee para elegir formato, estilo y gancho.",
  "rotacion_estilos": [
   "espacio",
@@ -15,7 +15,7 @@
  },
  "formatos": {
   "lista": {
-   "peso": 1.1,
+   "peso": 1.3,
    "escenas": "hook → puntos/codigo/terminal/web/nube/ia (numerados) → checklist opcional → cta",
    "uso": "roadmaps, '5 cosas que…'"
   },
@@ -25,7 +25,7 @@
    "uso": "creencias comunes falsas"
   },
   "error-solucion": {
-   "peso": 1,
+   "peso": 0.8,
    "escenas": "hook → error → solucion (1 o 2 pares) → cta",
    "uso": "seguridad, costos, malas prácticas"
   },
@@ -35,7 +35,7 @@
    "uso": "caídas, incidentes, migraciones"
   },
   "versus": {
-   "peso": 1,
+   "peso": 1.2,
    "escenas": "hook → versus → puntos (cuándo usar cada uno) → cta",
    "uso": "A vs B, decisiones de diseño"
   },
@@ -54,6 +54,11 @@
    "escenas": "hook → cifra o error → solucion → pregunta opcional → cta",
    "uso": "problemas de negocio que alguien le manda a quien decide: costos, caídas, riesgos. Compartidos por mensaje privado"
   },
+  "tutorial-ia": {
+   "peso": 1,
+   "escenas": "hook (el resultado primero) → ia (el prompt real y la respuesta) → ia o terminal (el ajuste que lo mejora) → checklist (cómo hacerlo vos) → pregunta opcional → cta",
+   "uso": "NUEVO (dic-2026): IA práctica para negocios, mostrada paso a paso con un caso concreto (contestar WhatsApp, resumir facturas, clasificar correos). Nada de 'qué es la IA' en general"
+  },
   "dato-rapido": {
    "peso": 0,
    "escenas": "hook → cifra → pregunta opcional → cta",
@@ -64,8 +69,8 @@
   "Pregunta incómoda directa: '¿Sabés cuánto pagás por servidores que nadie usa?'",
   "Cifra concreta en la primera frase: '99.9% son 8 horas caído al año'",
   "Afirmación polémica: 'Kubernetes no te va a ahorrar plata'",
-  "Error en segunda persona: 'Estás dejando tu bucket público y no lo sabés'",
   "Si volviera a empezar / lo que nadie te dice",
+  "Comparación cotidiana o caso famoso en las dos primeras frases: 'Una fábrica de carros nunca trabajaría así', 'Netflix los usa… pero tiene miles de ingenieros'",
   "Dirigido a un tercero: 'Mandale esto a quien paga la factura de la nube'"
  ],
  "reglas": [
@@ -77,7 +82,10 @@
   "Antes del cta, escena pregunta con 2 o 3 opciones cuando el tema lo permita; en el texto del post pedir comentar concretamente (A, B o C), no solo preguntar",
   "50 a 65 segundos, 120 a 150 palabras; cada escena de 5 a 8 segundos para que se lea todo; medir con cronómetro: el texto leído suele salir más largo",
   "Llamado a la acción siempre: dejar la opinión y escribir por WhatsApp para más información. No ofrecer el Diagnóstico gratuito en los reels",
-  "Cada pantalla muestra algo concreto de lo que se dice en esa escena (comandos, cajas, cifras pensados para el tema); nunca el ejemplo de relleno de un molde"
+  "Cada pantalla muestra algo concreto de lo que se dice en esa escena (comandos, cajas, cifras pensados para el tema); nunca el ejemplo de relleno de un molde",
+  "Pedir video, no solo audio: en la nota del calendario empezar con 'GRABÁ EN VIDEO (rinde más que solo voz)'. En noviembre los 2 reels con la cara de Gerardo tuvieron 4 a 5 veces más alcance en Instagram que los de solo voz. Poner \"camara\": \"completa\" también en la escena del segundo gancho",
+  "En el texto del post, antes del pedido de comentario, una línea para guardar o reenviar ('Guardalo para cuando…' o 'Mandáselo a quien…'): reenvíos por alcance es la métrica que Instagram recomienda a cuentas nuevas, y pedir guardar se asocia con más guardados",
+  "Si el gancho es de error ('Tu app se cae…', 'Migraste y salió más caro'), abrir con la pregunta o la cifra y dejar el error para la segunda frase: en noviembre los dos ganchos de error tuvieron la peor retención a 3 s"
  ],
  "historial": [
   {
