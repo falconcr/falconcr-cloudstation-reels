@@ -1,0 +1,104 @@
+{
+ "serie": "CARRERA",
+ "pilar": "IA",
+ "estilo": "tarjetas",
+ "formato": "mito",
+ "escenas": [
+  {
+   "id": "hook",
+   "tipo": "hook",
+   "titulo": "¿La IA va a *reemplazar* a los programadores?",
+   "texto": "Los datos, no el miedo",
+   "voz": "¿La IA va a reemplazar a los programadores? Veamos los datos.",
+   "seg": 4
+  },
+  {
+   "id": "giro",
+   "tipo": "puntos",
+   "titulo": "A algunos *sí*. Pero no a los que creés",
+   "texto": "Lo que veo después de años haciendo software",
+   "claves": [
+    "Escribir código",
+    "Resolver problemas"
+   ],
+   "voz": "Mi opinión: a algunos sí. Pero no a los que vos creés.",
+   "seg": 6,
+   "camara": "completa"
+  },
+  {
+   "id": "mito",
+   "tipo": "mito",
+   "titulo": "La IA deja sin trabajo a *todos* los programadores",
+   "veredicto": "MITO",
+   "voz": "Lo que todos dicen: la IA deja sin trabajo a todos los programadores. Mito.",
+   "seg": 6
+  },
+  {
+   "id": "cifra1",
+   "tipo": "cifra",
+   "valor": "10%",
+   "texto": "Desarrolladores de software, EE. UU.",
+   "titulo": "*más* empleos de 2025 a 2035",
+   "claves": [
+    "Departamento de Trabajo de EE. UU."
+   ],
+   "voz": "En Estados Unidos, el Departamento de Trabajo proyecta diez por ciento más empleos de desarrollador hasta 2035.",
+   "seg": 7
+  },
+  {
+   "id": "cifra2",
+   "tipo": "cifra",
+   "valor": "7%",
+   "texto": "Programador que solo pasa instrucciones a código",
+   "titulo": "*menos* puestos en el mismo período",
+   "voz": "Pero el empleo de programador que solo pasa instrucciones a código baja siete por ciento. Esa tarea ya la hace la IA.",
+   "seg": 7
+  },
+  {
+   "id": "ejemplo",
+   "tipo": "ia",
+   "titulo": "Rápida, pero *alguien* tiene que revisar",
+   "prompt": "Calculá el total de una factura con IVA del 13%",
+   "lineas": [
+    "def total_factura(subtotal):",
+    "    return subtotal * 0.13",
+    "# ✗ cobra solo el impuesto",
+    "# ✓ debía ser subtotal * 1.13"
+   ],
+   "etiqueta": "✓ revisado por una persona",
+   "voz": "Le pedís a la IA el total de una factura. Lo escribe en segundos, pero cobra solo el impuesto. Alguien tiene que notarlo.",
+   "seg": 8
+  },
+  {
+   "id": "realidad",
+   "tipo": "realidad",
+   "titulo": "Reemplaza *tareas*, no a quien resuelve problemas",
+   "texto": "El que entiende el negocio vale más que antes",
+   "claves": [
+    "Entender el negocio",
+    "Revisar lo que hace la IA"
+   ],
+   "voz": "La realidad: la IA reemplaza tareas. Quien entiende el negocio y revisa lo que la IA escribe vale más que antes.",
+   "seg": 8
+  },
+  {
+   "id": "pregunta",
+   "tipo": "pregunta",
+   "titulo": "¿La IA te *quita* o te *suma* trabajo?",
+   "items": [
+    "Me quita",
+    "Me suma",
+    "Todavía no la uso"
+   ],
+   "voz": "¿Y a vos? A, la IA te quita trabajo. B, te suma. C, todavía no la usás. Dejá tu opinión.",
+   "seg": 7
+  },
+  {
+   "id": "cta",
+   "tipo": "cta",
+   "titulo": "Dejá tu *opinión*",
+   "voz": "En Cloud Station te damos más información. Escribinos por WhatsApp.",
+   "seg": 4
+  }
+ ]
+}
