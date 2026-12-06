@@ -141,6 +141,12 @@
    "tema": "Mismo modelo, dos agentes: few-shot vs chain-of-thought",
    "formato": "versus",
    "estilo": "espacio"
+  },
+  {
+   "fecha": "2026-12-08",
+   "tema": "Mito: la IA va a reemplazar a los programadores",
+   "formato": "mito",
+   "estilo": "tarjetas"
   }
  ]
 }
