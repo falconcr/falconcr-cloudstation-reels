@@ -1,110 +1,96 @@
 {
- "serie": "DEVOPS SIN DOLOR",
- "pilar": "SOFTWARE",
- "estilo": "terminal",
- "formato": "lista",
+ "serie": "CARRERA",
+ "pilar": "IA",
+ "estilo": "tarjetas",
+ "formato": "mito",
  "escenas": [
   {
    "id": "hook",
    "tipo": "hook",
-   "titulo": "¿Cruzás los dedos cada vez que *subís* un cambio?",
-   "texto": "Hay una forma mejor: CI/CD",
-   "voz": "¿Tu equipo cruza los dedos cada vez que sube a producción?",
+   "titulo": "¿La IA va a *reemplazar* a los programadores?",
+   "texto": "Los datos, no el miedo",
+   "voz": "¿La IA va a reemplazar a los programadores? Veamos los datos.",
    "seg": 4
   },
   {
    "id": "giro",
    "tipo": "puntos",
-   "titulo": "Una fábrica de carros *nunca* lo haría",
-   "texto": "Se llama CI/CD: una línea de producción para tu software",
+   "titulo": "A algunos *sí*. Pero no a los que creés",
+   "texto": "Lo que veo después de años haciendo software",
    "claves": [
-    "CI/CD",
-    "Línea de producción"
+    "Escribir código",
+    "Resolver problemas"
    ],
-   "voz": "Una fábrica de carros nunca trabajaría así. En software, su idea se llama CI/CD.",
+   "voz": "Mi opinión: a algunos sí. Pero no a los que vos creés.",
    "seg": 6,
    "camara": "completa"
   },
   {
-   "id": "p1",
-   "tipo": "codigo",
-   "numero": 1,
-   "titulo": "Cada pieza entra por la *misma puerta*",
-   "texto": "Todo cambio pasa por Git",
-   "claves": [
-    "Git",
-    "Nada por correo"
-   ],
-   "voz": "Uno: cada pieza entra por la misma puerta. Todo cambio de código pasa por Git, nunca por correo ni a mano.",
-   "seg": 7,
-   "lineas": [
-    "// pago.js · cambio de Ana",
-    "function precioFinal(total) {",
-    "+  return total * 1.13 // IVA",
-    "}",
-    "",
-    "git commit -m \"IVA en pagos\""
-   ]
+   "id": "mito",
+   "tipo": "mito",
+   "titulo": "La IA deja sin trabajo a *todos* los programadores",
+   "veredicto": "MITO",
+   "voz": "Lo que todos dicen: la IA deja sin trabajo a todos los programadores. Mito.",
+   "seg": 6
   },
   {
-   "id": "p2",
-   "tipo": "terminal",
-   "numero": 2,
-   "titulo": "La línea *arma sola*",
-   "texto": "Compila y empaqueta sin nadie a mano",
+   "id": "cifra1",
+   "tipo": "cifra",
+   "valor": "10%",
+   "texto": "Desarrolladores de software, EE. UU.",
+   "titulo": "*más* empleos de 2025 a 2035",
    "claves": [
-    "Build automático"
+    "Departamento de Trabajo de EE. UU."
    ],
-   "voz": "Dos: la línea arma sola. El sistema compila y empaqueta tu aplicación igual cada vez, no importa quién esté de turno.",
-   "seg": 7,
-   "lineas": [
-    "$ npm run build",
-    "✓ compilado en 42 s",
-    "$ docker build -t tienda:1.4 .",
-    "✓ empaquetado: tienda:1.4"
-   ]
-  },
-  {
-   "id": "p3",
-   "tipo": "terminal",
-   "numero": 3,
-   "titulo": "Control de calidad en *cada estación*",
-   "texto": "Si una prueba falla, la línea se detiene",
-   "claves": [
-    "Pruebas automáticas"
-   ],
-   "voz": "Tres: control de calidad en cada estación. Pruebas automáticas, y si una falla, la línea se detiene antes de que el error llegue a tu cliente.",
-   "seg": 8,
-   "lineas": [
-    "$ npm test",
-    "✓ 127 pruebas pasaron",
-    "✗ pago.test.js falló",
-    "■ despliegue detenido"
-   ]
-  },
-  {
-   "id": "p4",
-   "tipo": "nube",
-   "numero": 4,
-   "titulo": "Sale de la fábrica, con *reversa*",
-   "texto": "Desplegar es un clic; volver atrás, también",
-   "claves": [
-    "Despliegue",
-    "Rollback"
-   ],
-   "voz": "Cuatro: sale de la fábrica. Subir a producción es un clic, y si algo sale mal, volvés a la versión anterior en minutos.",
+   "voz": "En Estados Unidos, el Departamento de Trabajo proyecta diez por ciento más empleos de desarrollador hasta 2035.",
    "seg": 7
+  },
+  {
+   "id": "cifra2",
+   "tipo": "cifra",
+   "valor": "7%",
+   "texto": "Programador que solo pasa instrucciones a código",
+   "titulo": "*menos* puestos en el mismo período",
+   "voz": "Pero el empleo de programador que solo pasa instrucciones a código baja siete por ciento. Esa tarea ya la hace la IA.",
+   "seg": 7
+  },
+  {
+   "id": "ejemplo",
+   "tipo": "ia",
+   "titulo": "Rápida, pero *alguien* tiene que revisar",
+   "prompt": "Calculá el total de una factura con IVA del 13%",
+   "lineas": [
+    "def total_factura(subtotal):",
+    "    return subtotal * 0.13",
+    "# ✗ cobra solo el impuesto",
+    "# ✓ debía ser subtotal * 1.13"
+   ],
+   "etiqueta": "✓ revisado por una persona",
+   "voz": "Le pedís a la IA el total de una factura. Lo escribe en segundos, pero cobra solo el impuesto. Alguien tiene que notarlo.",
+   "seg": 8
+  },
+  {
+   "id": "realidad",
+   "tipo": "realidad",
+   "titulo": "Reemplaza *tareas*, no a quien resuelve problemas",
+   "texto": "El que entiende el negocio vale más que antes",
+   "claves": [
+    "Entender el negocio",
+    "Revisar lo que hace la IA"
+   ],
+   "voz": "La realidad: la IA reemplaza tareas. Quien entiende el negocio y revisa lo que la IA escribe vale más que antes.",
+   "seg": 8
   },
   {
    "id": "pregunta",
    "tipo": "pregunta",
-   "titulo": "¿Cómo sube cambios *tu* equipo?",
+   "titulo": "¿La IA te *quita* o te *suma* trabajo?",
    "items": [
-    "Automático",
-    "A mano con checklist",
-    "Cruzando los dedos"
+    "Me quita",
+    "Me suma",
+    "Todavía no la uso"
    ],
-   "voz": "¿Y tu equipo cómo sube cambios? A, automático. B, a mano con checklist. C, cruzando los dedos. Dejá tu opinión.",
+   "voz": "¿Y a vos? A, la IA te quita trabajo. B, te suma. C, todavía no la usás. Dejá tu opinión.",
    "seg": 7
   },
   {
