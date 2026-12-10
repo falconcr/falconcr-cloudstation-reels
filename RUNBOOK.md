@@ -27,7 +27,7 @@ Voz: español centroamericano de vos ("escribinos", "migrá"). Para gente con pr
 
 1. Calculá la fecha del próximo video: el martes siguiente.
 2. Si ya existe `guiones/<fecha>.json` en el repo, terminá sin hacer nada.
-3. Leé la colección `videos`. Elegí el tema: primero los de `prioridad: true` en estado `idea`; si no hay, el de estado `idea` cuya serie se haya publicado hace más tiempo (rotá series, no repitas la del último video). Si Gerardo dejó un tema con `fecha` igual a esa fecha, usá ese.
+3. Leé la colección `videos`. Elegí el tema: si Gerardo dejó un tema con `fecha` igual a esa fecha, usá ese. Si no, primero los de `prioridad: true` en estado `idea`, en el orden del campo `orden` (el menor primero; Gerardo decide ese orden: no lo cambies ni rotes series entre los prioritarios). Si no hay prioritarios, el de estado `idea` cuya serie se haya publicado hace más tiempo (rotá series, no repitas la del último video). Al publicarse un tema, la Tarea B lo pasa a `publicado` y sale de la cola.
 4. Leé `estrategia.json`. Elegí:
    - **formato**: el que mejor encaje con el tema, a igualdad de encaje el de mayor `peso`; no repitas el formato del último guion.
    - **estilo**: el siguiente de `rotacion_estilos` después del estilo del último guion (saltá uno si `estilo_por_tema` indica claramente otro para este tema, pero no repitas el del último).
