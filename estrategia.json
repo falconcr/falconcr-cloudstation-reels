@@ -147,6 +147,12 @@
    "tema": "Mito: la IA va a reemplazar a los programadores",
    "formato": "mito",
    "estilo": "tarjetas"
+  },
+  {
+   "fecha": "2026-12-15",
+   "tema": "MCP vs A2A: no compiten, se complementan",
+   "formato": "versus",
+   "estilo": "espacio"
   }
  ]
 }
