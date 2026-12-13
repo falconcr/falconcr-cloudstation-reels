@@ -1,0 +1,130 @@
+{
+ "serie": "AGENTES",
+ "pilar": "IA",
+ "estilo": "espacio",
+ "formato": "versus",
+ "escenas": [
+  {
+   "id": "hook",
+   "tipo": "hook",
+   "titulo": "¿Tu agente de IA necesita *MCP* o *A2A*?",
+   "texto": "Es la pregunta equivocada",
+   "voz": "¿Tu agente de IA necesita MCP o A2A? Pregunta equivocada.",
+   "seg": 4
+  },
+  {
+   "id": "giro",
+   "tipo": "puntos",
+   "titulo": "No compiten. Se *complementan*",
+   "texto": "Con uno solo, tu agente queda a medias",
+   "claves": [
+    "MCP: herramientas y datos",
+    "A2A: otros agentes"
+   ],
+   "voz": "No compiten, se complementan. Con uno solo, tu agente queda a medias.",
+   "seg": 6,
+   "camara": "completa"
+  },
+  {
+   "id": "versus",
+   "tipo": "versus",
+   "titulo": "¿Qué conecta *cada uno*?",
+   "a": {
+    "nombre": "MCP",
+    "puntos": [
+     "Agente ↔ herramientas",
+     "Inventario, calendario",
+     "Datos reales del negocio"
+    ]
+   },
+   "b": {
+    "nombre": "A2A",
+    "puntos": [
+     "Agente ↔ otro agente",
+     "Incluso de otra empresa",
+     "Se pasan tareas"
+    ]
+   },
+   "voz": "MCP conecta tu agente con herramientas y datos, como tu inventario. A2A conecta agentes entre sí, incluso de otra empresa.",
+   "seg": 9
+  },
+  {
+   "id": "mcp",
+   "tipo": "web",
+   "titulo": "MCP: el agente *consulta* tu inventario",
+   "texto": "¿Hay talla M? Responde con el dato real",
+   "nodos": [
+    "Agente de ventas",
+    "Servidor MCP",
+    "Inventario"
+   ],
+   "flechas": [
+    "MCP",
+    "SQL"
+   ],
+   "voz": "Un cliente pregunta si hay talla M. Tu agente revisa el inventario por MCP y responde con el dato real.",
+   "seg": 8
+  },
+  {
+   "id": "a2a",
+   "tipo": "web",
+   "titulo": "A2A: tu agente *negocia* con el proveedor",
+   "texto": "Y el del proveedor usa su propio MCP",
+   "nodos": [
+    "Agente de compras",
+    "Agente proveedor",
+    "Bodega proveedor"
+   ],
+   "flechas": [
+    "A2A",
+    "MCP"
+   ],
+   "voz": "Queda poco stock. Tu agente de compras le pide precio al agente del proveedor por A2A, y ese agente revisa su bodega por MCP.",
+   "seg": 9
+  },
+  {
+   "id": "juntos",
+   "tipo": "puntos",
+   "titulo": "Manos y *idioma*: van juntos",
+   "texto": "Desde agosto, en la misma fundación",
+   "claves": [
+    "MCP: las manos",
+    "A2A: el idioma común",
+    "Agentic AI Foundation"
+   ],
+   "voz": "MCP le da manos al agente; A2A, un idioma común. Desde agosto viven en la misma fundación.",
+   "seg": 8
+  },
+  {
+   "id": "cuando",
+   "tipo": "checklist",
+   "titulo": "¿Por dónde *empezar*?",
+   "items": [
+    "Leer tus sistemas → MCP",
+    "Hablar con otros agentes → A2A",
+    "La mayoría: MCP primero"
+   ],
+   "voz": "Si solo necesita leer tus sistemas, empezá por MCP. Si se coordina con agentes de otros, sumá A2A.",
+   "seg": 8
+  },
+  {
+   "id": "pregunta",
+   "tipo": "pregunta",
+   "titulo": "¿Qué *conectarías* primero?",
+   "items": [
+    "Tu inventario",
+    "Tu WhatsApp de clientes",
+    "El agente de un proveedor"
+   ],
+   "voz": "¿Qué conectarías primero? A, tu inventario. B, tu WhatsApp. C, el agente de un proveedor. Dejá tu opinión.",
+   "seg": 8
+  },
+  {
+   "id": "cta",
+   "tipo": "cta",
+   "titulo": "Dejá tu *opinión*",
+   "voz": "En Cloud Station te damos más información. Escribinos por WhatsApp.",
+   "seg": 4
+  }
+ ]
+}
