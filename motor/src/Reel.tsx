@@ -607,10 +607,287 @@ const Cta: React.FC<{e: Escena}> = ({e}) => {
   );
 };
 
+// ---------- agentes de IA: MCP (agente ↔ herramientas) y A2A (agente ↔ agente) ----------
+// Los tiempos de cada animación van en proporción a la duración real de la escena.
+const useDur = (e: Escena) => {
+  const {durationInFrames} = useVideoConfig();
+  return durationInFrames > e.seg * FPS * 3 ? e.seg * FPS : durationInFrames;
+};
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const tramo = (f: number, a: number, b: number) => clamp01((f - a) / Math.max(1, b - a));
+const bez = (x0: number, y0: number, x1: number, y1: number) => {
+  const c1 = [x0, y0 + (y1 - y0) * 0.55], c2 = [x1, y1 - (y1 - y0) * 0.55];
+  const d = `M${x0} ${y0} C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${x1} ${y1}`;
+  const at = (t: number) => {
+    const u = 1 - t;
+    return [u * u * u * x0 + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * x1, u * u * u * y0 + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * y1];
+  };
+  return {d, at};
+};
+
+// Chatbot genérico: cabeza redonda, antena naranja; parpadea y "habla" (boca abierta, antena encendida)
+const Robot: React.FC<{size: number; habla?: boolean; delay?: number}> = ({size, habla, delay = 0}) => {
+  const f = useCurrentFrame();
+  const k = useIn(delay, 11);
+  const parpadeo = (f + delay * 7) % 96 < 5 ? 0.15 : 1;
+  const boca = habla ? 6 + 6 * Math.abs(Math.sin(f / 3)) : 0;
+  return (
+    <svg width={size} height={size} viewBox="0 0 200 200" style={{transform: `scale(${k}) translateY(${Math.sin((f + delay * 5) / 14) * 4}px)`, overflow: 'visible'}}>
+      <line x1={100} y1={22} x2={100} y2={46} stroke={T.brand} strokeWidth={8} strokeLinecap="round" />
+      <circle cx={100} cy={16} r={habla ? 13 : 10} fill={C.naranja} />
+      {habla && <circle cx={100} cy={16} r={13 + (f % 20)} fill="none" stroke={C.naranja} strokeWidth={3} opacity={1 - (f % 20) / 20} />}
+      <rect x={14} y={84} width={18} height={40} rx={8} fill={C.naranja} />
+      <rect x={168} y={84} width={18} height={40} rx={8} fill={C.naranja} />
+      <rect x={30} y={46} width={140} height={114} rx={36} fill={T.card} stroke={T.brand} strokeWidth={8} />
+      <rect x={50} y={70} width={100} height={60} rx={22} fill={T.codeBg} />
+      <ellipse cx={78} cy={98} rx={10} ry={13 * parpadeo} fill={T.estilo === 'tarjetas' ? '#eef2ff' : T.ink} />
+      <ellipse cx={122} cy={98} rx={10} ry={13 * parpadeo} fill={T.estilo === 'tarjetas' ? '#eef2ff' : T.ink} />
+      {habla ? <ellipse cx={100} cy={145} rx={14} ry={boca / 2 + 1} fill={C.naranja} />
+        : <path d="M86 142 q14 10 28 0" stroke={C.naranja} strokeWidth={6} fill="none" strokeLinecap="round" />}
+      <rect x={66} y={164} width={68} height={24} rx={12} fill={T.card} stroke={T.brand} strokeWidth={6} />
+    </svg>
+  );
+};
+
+// Íconos de herramientas (genéricos, trazo de marca)
+const IconoTool: React.FC<{tipo?: string; size?: number; color?: string}> = ({tipo = 'datos', size = 96, color}) => {
+  const g = {stroke: color ?? T.ink, strokeWidth: 8, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+  const n = C.naranja;
+  return (
+    <svg width={size} height={size} viewBox="0 0 120 120">
+      {tipo === 'caja' && <><path d="M14 38 L60 16 L106 38 L106 88 L60 108 L14 88 Z" {...g} /><path d="M14 38 L60 60 L106 38 M60 60 L60 108" {...g} /><path d="M36 27 L82 49" stroke={n} strokeWidth={8} strokeLinecap="round" /></>}
+      {tipo === 'calendario' && <><rect x={14} y={22} width={92} height={84} rx={14} {...g} /><line x1={14} y1={46} x2={106} y2={46} {...g} /><line x1={38} y1={12} x2={38} y2={30} {...g} /><line x1={82} y1={12} x2={82} y2={30} {...g} /><rect x={62} y={62} width={24} height={22} rx={5} fill={n} /></>}
+      {tipo === 'pagos' && <><rect x={10} y={28} width={100} height={66} rx={12} {...g} /><line x1={10} y1={48} x2={110} y2={48} stroke={n} strokeWidth={10} /><line x1={26} y1={76} x2={56} y2={76} {...g} /></>}
+      {tipo === 'datos' && <><ellipse cx={60} cy={28} rx={40} ry={14} {...g} /><path d="M20 28v64c0 8 18 14 40 14s40-6 40-14V28" {...g} /><path d="M20 60c0 8 18 14 40 14s40-6 40-14" stroke={n} strokeWidth={8} fill="none" /></>}
+      {tipo === 'correo' && <><rect x={12} y={26} width={96} height={68} rx={12} {...g} /><path d="M14 30 L60 66 L106 30" stroke={n} strokeWidth={8} fill="none" strokeLinejoin="round" /></>}
+      {tipo === 'chat' && <><path d="M16 24 h88 a10 10 0 0 1 10 10 v46 a10 10 0 0 1 -10 10 h-50 l-22 18 v-18 h-16 a10 10 0 0 1 -10 -10 v-46 a10 10 0 0 1 10 -10 z" {...g} /><circle cx={40} cy={57} r={6} fill={n} /><circle cx={60} cy={57} r={6} fill={n} /><circle cx={80} cy={57} r={6} fill={n} /></>}
+      {tipo === 'bodega' && <><path d="M12 50 L60 18 L108 50 V106 H12 Z" {...g} /><rect x={36} y={66} width={48} height={40} {...g} /><line x1={36} y1={80} x2={84} y2={80} stroke={n} strokeWidth={7} /><line x1={36} y1={93} x2={84} y2={93} stroke={n} strokeWidth={7} /></>}
+      {tipo === 'manos' && <><path d="M76 20 a22 22 0 0 0 -26 30 L16 84 a10 10 0 0 0 14 14 L64 64 a22 22 0 0 0 30 -26 l-14 14 l-12 -4 l-4 -12 z" {...g} /><circle cx={24} cy={90} r={4} fill={n} /></>}
+    </svg>
+  );
+};
+const Pill: React.FC<{x: number; y: number; txt: string; color: string; k: number}> = ({x, y, txt, color, k}) => (
+  <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${k})`, font: `700 30px/1 ${F.mono}`, color: C.onAccent, background: color, padding: '10px 18px', borderRadius: 999, whiteSpace: 'nowrap'}}>{txt}</div>
+);
+const Burbuja: React.FC<{txt: string; k: number; lado: 'izq' | 'der'; acento?: boolean; style?: React.CSSProperties}> = ({txt, k, lado, acento, style}) => (
+  <div style={{font: `700 44px/1.2 ${F.body}`, color: acento ? C.onAccent : T.ink, background: acento ? C.naranja : T.card, border: acento ? 'none' : borde(T.line, 3), boxShadow: T.shadow,
+    padding: '20px 28px', borderRadius: lado === 'izq' ? '30px 30px 30px 8px' : '30px 30px 8px 30px', opacity: k, transform: `translateY(${(1 - k) * 30}px) scale(${0.9 + 0.1 * k})`, transformOrigin: lado === 'izq' ? 'left bottom' : 'right bottom', ...style}}>
+    <Rich t={txt} color={acento ? C.onAccent : T.hi} />
+  </div>
+);
+
+type Herramienta = {nombre: string; icono?: string; via?: string};
+// mcp: el agente arriba; líneas que bajan a cada herramienta y paquetes que viajan.
+// Con `activa`: un cliente pregunta (prompt), el agente consulta esa herramienta y responde (lineas[0]).
+const MCP: React.FC<{e: Escena}> = ({e}) => {
+  const f = useCurrentFrame();
+  const dur = useDur(e);
+  const tools: Herramienta[] = (e.herramientas as Herramienta[] | undefined) ?? [{nombre: 'Inventario', icono: 'caja'}, {nombre: 'Calendario', icono: 'calendario'}, {nombre: 'Pagos', icono: 'pagos'}];
+  const n = tools.length;
+  const act = e.activa;
+  const conChat = act !== undefined;
+  const W0 = 936, AY = conChat ? 290 : 250, AX = W0 / 2, TY = conChat ? 660 : 690;
+  const xs = tools.map((_, i) => (W0 * (i + 0.5)) / n);
+  // orden: las de MCP primero, las de A2A después (para calzar con la voz)
+  const orden = tools.map((t, i) => ({i, a2a: /a2a/i.test(t.via ?? '')})).sort((a, b) => Number(a.a2a) - Number(b.a2a)).map((o) => o.i);
+  const inicioDe = (i: number) => {
+    const pos = orden.indexOf(i);
+    if (conChat) return 0.12 * dur + pos * 6;
+    const a2a = /a2a/i.test(tools[i].via ?? '');
+    return a2a ? 0.5 * dur : 0.06 * dur + pos * 0.09 * dur;
+  };
+  // con chat: ida 0.38–0.5, consulta 0.5–0.58, vuelta 0.58–0.7, respuesta 0.72
+  const ida = tramo(f, 0.38 * dur, 0.5 * dur), vuelta = tramo(f, 0.58 * dur, 0.7 * dur);
+  const kq = clamp01(useIn(Math.round(0.04 * dur))), kr = clamp01(useIn(Math.round(0.72 * dur)));
+  return (
+    <Zona>
+      <Titulo e={e} size={70} />
+      <div style={{position: 'relative', height: conChat ? 820 : 840}}>
+        <svg width={W0} height={conChat ? 820 : 840} style={{position: 'absolute', overflow: 'visible'}}>
+          {tools.map((t, i) => {
+            const a2a = /a2a/i.test(t.via ?? '');
+            const col = a2a ? T.brand : C.naranja;
+            const p = bez(AX, AY + 185, xs[i], TY - 100);
+            const dibujo = Easing.out(Easing.cubic)(tramo(f, inicioDe(i), inicioDe(i) + 22));
+            const brilla = conChat ? i === act : true;
+            const paquetes: React.ReactNode[] = [];
+            if (dibujo >= 1) {
+              if (conChat) {
+                if (i === act && ida > 0 && ida < 1) { const [x, y] = p.at(ida); paquetes.push(<circle key="i" cx={x} cy={y} r={16} fill={C.naranja} />); }
+                if (i === act && vuelta > 0 && vuelta < 1) { const [x, y] = p.at(1 - vuelta); paquetes.push(<circle key="v" cx={x} cy={y} r={16} fill={T.ok} />); }
+              } else {
+                const ciclo = 54, t0 = f - inicioDe(i) - 22 + i * 13;
+                const u = (t0 % ciclo) / ciclo, va = Math.floor(t0 / ciclo) % 2 === 0;
+                const [x, y] = p.at(va ? u : 1 - u);
+                paquetes.push(<circle key="c" cx={x} cy={y} r={13} fill={va ? col : T.ok} />);
+              }
+            }
+            return (
+              <g key={i}>
+                <path d={p.d} stroke={T.line} strokeWidth={brilla ? 10 : 6} fill="none" strokeLinecap="round" />
+                <path d={p.d} pathLength={1} stroke={col} strokeWidth={brilla ? 8 : 4} fill="none" strokeLinecap="round" strokeDasharray={a2a ? '0.02 0.025' : '1 1'} strokeDashoffset={a2a ? 0 : 1 - dibujo}
+                  opacity={a2a ? dibujo : brilla ? 1 : 0.45} />
+                {paquetes}
+              </g>
+            );
+          })}
+        </svg>
+        {/* etiquetas de protocolo sobre cada línea */}
+        {tools.map((t, i) => {
+          const p = bez(AX, AY + 185, xs[i], TY - 100);
+          const [x, y] = p.at(0.62);
+          const a2a = /a2a/i.test(t.via ?? '');
+          const k = Easing.out(Easing.back(1.6))(tramo(f, inicioDe(i) + 14, inicioDe(i) + 26));
+          if (conChat && i !== act) return null;
+          return <Pill key={i} x={x} y={y} txt={t.via ?? 'MCP'} color={a2a ? T.brand : C.naranja} k={k} />;
+        })}
+        {/* agente */}
+        <div style={{position: 'absolute', left: AX - 135, top: AY - 140}}><Robot size={270} delay={2} habla={conChat ? f > 0.72 * dur && f < 0.9 * dur : false} /></div>
+        <div style={{position: 'absolute', left: AX, top: AY + 138, transform: 'translateX(-50%)', font: `700 36px/1 ${F.body}`, color: T.muted, whiteSpace: 'nowrap', opacity: useIn(6)}}>{e.etiqueta ?? 'Tu agente'}</div>
+        {/* herramientas */}
+        {tools.map((t, i) => {
+          const a2a = /a2a/i.test(t.via ?? '');
+          const k = useIn(Math.round(inicioDe(i) + 12));
+          const consulta = conChat && i === act && f > 0.5 * dur - 4 && f < 0.6 * dur;
+          const listo = conChat && i === act && f >= 0.6 * dur;
+          const ancho = Math.min(230, W0 / n - 18);
+          return (
+            <div key={i} style={{position: 'absolute', left: xs[i] - ancho / 2, top: TY - 100, width: ancho, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, transform: `scale(${k * (consulta ? 1.08 : 1)})`, opacity: conChat && i !== act ? 0.55 : 1}}>
+              <div style={{width: ancho, height: 190, borderRadius: T.radius, background: T.card, border: borde(consulta || listo ? (listo ? T.ok : C.naranja) : a2a ? T.brand : T.line, 5), boxShadow: consulta ? `0 0 0 ${10 + 6 * Math.sin(f / 3)}px rgba(255,140,0,0.25)` : T.shadow, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                {a2a ? <Robot size={150} delay={Math.round(inicioDe(i) + 12)} /> : <IconoTool tipo={t.icono} size={120} />}
+              </div>
+              <div style={{font: `700 36px/1.1 ${F.body}`, color: T.ink, textAlign: 'center'}}>{t.nombre}</div>
+            </div>
+          );
+        })}
+        {/* conversación con el cliente */}
+        {conChat && e.prompt && <div style={{position: 'absolute', left: 0, top: AY - 160, width: 320}}><Burbuja txt={e.prompt} k={kq} lado="der" acento /></div>}
+        {conChat && e.lineas?.[0] && <div style={{position: 'absolute', right: 0, top: AY - 160, width: 320}}><Burbuja txt={e.lineas[0]} k={kr} lado="izq" /></div>}
+      </div>
+    </Zona>
+  );
+};
+
+// a2a: dos chatbots se escriben (A2A); el segundo puede consultar su propia herramienta por MCP antes de contestar.
+type Mensaje = {de: 'a' | 'b'; t: string; mcp?: boolean};
+const A2A: React.FC<{e: Escena}> = ({e}) => {
+  const f = useCurrentFrame();
+  const dur = useDur(e);
+  const [na, nb] = e.agentes ?? ['Tu agente', 'Agente proveedor'];
+  const msgs: Mensaje[] = (e.dialogo as Mensaje[] | undefined) ?? [{de: 'a', t: '¿Precio por 200 unidades?'}, {de: 'b', t: '$4.10 c/u, entrega el viernes', mcp: true}];
+  const tool = e.herramientas?.[0] as Herramienta | undefined;
+  // reparto del tiempo: cada mensaje tiene su tramo; si consulta por MCP, la mitad de su tramo es la consulta
+  const t0 = 0.12 * dur, t1 = 0.92 * dur, paso = (t1 - t0) / msgs.length;
+  const AX = 125, BX = tool ? 535 : 811, RY = 140, TX = 846;
+  const linkA2A = Easing.out(Easing.cubic)(tramo(f, 8, 30));
+  const linkMCP = tool ? Easing.out(Easing.cubic)(tramo(f, 18, 40)) : 0;
+  let hablaA = false, hablaB = false;
+  const paquetes: React.ReactNode[] = [];
+  let toolActiva = false;
+  msgs.forEach((m, i) => {
+    const ini = t0 + i * paso;
+    const envio = m.mcp && tool ? ini + paso * 0.5 : ini;
+    if (m.mcp && tool) {
+      const ida = tramo(f, ini, ini + paso * 0.22), vuelta = tramo(f, ini + paso * 0.26, ini + paso * 0.48);
+      if (ida > 0 && ida < 1) paquetes.push(<circle key={`ti${i}`} cx={BX + 115 + (TX - 90 - BX - 115) * ida} cy={RY} r={14} fill={C.naranja} />);
+      if (vuelta > 0 && vuelta < 1) paquetes.push(<circle key={`tv${i}`} cx={TX - 90 - (TX - 90 - BX - 115) * vuelta} cy={RY} r={14} fill={T.ok} />);
+      if (f >= ini && f < ini + paso * 0.5) toolActiva = true;
+    }
+    const viaje = tramo(f, envio, envio + 18);
+    if (viaje > 0 && viaje < 1) {
+      const x = m.de === 'a' ? AX + 115 + (BX - AX - 230) * viaje : BX - 115 - (BX - AX - 230) * viaje;
+      paquetes.push(<circle key={`m${i}`} cx={x} cy={RY} r={16} fill={m.de === 'a' ? C.naranja : T.brand} />);
+    }
+    if (f >= envio - 14 && f < envio + 10) { if (m.de === 'a') hablaA = true; else hablaB = true; }
+  });
+  return (
+    <Zona>
+      <Titulo e={e} size={70} />
+      <div style={{position: 'relative', height: 900}}>
+        <svg width={936} height={300} style={{position: 'absolute', overflow: 'visible'}}>
+          <line x1={AX + 115} y1={RY} x2={BX - 115} y2={RY} stroke={T.line} strokeWidth={10} strokeLinecap="round" />
+          <line x1={AX + 115} y1={RY} x2={AX + 115 + (BX - AX - 230) * linkA2A} y2={RY} stroke={T.brand} strokeWidth={6} strokeLinecap="round" strokeDasharray="14 12" strokeDashoffset={-f * 1.5} />
+          {tool && <>
+            <line x1={BX + 115} y1={RY} x2={TX - 90} y2={RY} stroke={T.line} strokeWidth={10} strokeLinecap="round" />
+            <line x1={BX + 115} y1={RY} x2={BX + 115 + (TX - 90 - BX - 115) * linkMCP} y2={RY} stroke={C.naranja} strokeWidth={toolActiva ? 9 : 6} strokeLinecap="round" />
+          </>}
+          {paquetes}
+        </svg>
+        <Pill x={(AX + BX) / 2} y={RY - 52} txt="A2A" color={T.brand} k={Easing.out(Easing.back(1.6))(tramo(f, 22, 34))} />
+        {tool && <Pill x={(BX + TX) / 2} y={RY - 52} txt={tool.via ?? 'MCP'} color={C.naranja} k={Easing.out(Easing.back(1.6))(tramo(f, 30, 42))} />}
+        {[{x: AX, nombre: na, habla: hablaA, d: 2}, {x: BX, nombre: nb, habla: hablaB, d: 8}].map((r, i) => (
+          <div key={i} style={{position: 'absolute', left: r.x - 125, top: RY - 125, width: 250, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
+            <Robot size={230} habla={r.habla} delay={r.d} />
+            <div style={{font: `700 36px/1.1 ${F.body}`, color: i === 0 ? T.hi : T.brand, textAlign: 'center', whiteSpace: 'nowrap'}}>{r.nombre}</div>
+          </div>
+        ))}
+        {tool && (() => {
+          const k = useIn(24);
+          return (
+            <div style={{position: 'absolute', left: TX - 90, top: RY - 95, width: 180, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, transform: `scale(${k})`}}>
+              <div style={{width: 180, height: 190, borderRadius: T.radius, background: T.card, border: borde(toolActiva ? C.naranja : T.line, 5), boxShadow: toolActiva ? `0 0 0 ${10 + 6 * Math.sin(f / 3)}px rgba(255,140,0,0.25)` : T.shadow, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <IconoTool tipo={tool.icono ?? 'bodega'} size={120} />
+              </div>
+              <div style={{font: `700 36px/1.1 ${F.body}`, color: T.ink, textAlign: 'center'}}>{tool.nombre}</div>
+            </div>
+          );
+        })()}
+        {/* hilo de mensajes */}
+        <div style={{position: 'absolute', left: 0, right: 0, top: 380, display: 'flex', flexDirection: 'column', gap: 26}}>
+          {msgs.map((m, i) => {
+            const ini = t0 + i * paso;
+            const envio = m.mcp && tool ? ini + paso * 0.5 : ini;
+            const k = Easing.out(Easing.cubic)(tramo(f, envio + 10, envio + 22));
+            return (
+              <div key={i} style={{display: 'flex', justifyContent: m.de === 'a' ? 'flex-start' : 'flex-end'}}>
+                <Burbuja txt={m.t} k={k} lado={m.de === 'a' ? 'izq' : 'der'} acento={m.de === 'a'} style={{maxWidth: 780}} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </Zona>
+  );
+};
+
+// union: dos piezas (items "Nombre|bajada") que se juntan dentro de una caja (`etiqueta`) y `texto` abajo
+const Union: React.FC<{e: Escena}> = ({e}) => {
+  const f = useCurrentFrame();
+  const dur = useDur(e);
+  const items = (e.items ?? ['MCP|las manos', 'A2A|el idioma']).slice(0, 2).map((s) => s.split('|'));
+  const junta = Easing.inOut(Easing.cubic)(tramo(f, 0.45 * dur, 0.62 * dur));
+  const caja = Easing.out(Easing.cubic)(tramo(f, 0.58 * dur, 0.75 * dur));
+  const iconos = ['manos', 'chat'];
+  return (
+    <Zona>
+      <Titulo e={e} size={76} />
+      <div style={{position: 'relative', height: 640}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 20, bottom: 60, borderRadius: T.radius + 10, border: `6px solid ${C.naranja}`, opacity: caja, transform: `scale(${0.85 + 0.15 * caja})`, background: 'rgba(255,140,0,0.06)'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, textAlign: 'center', font: `700 40px/1 ${F.display}`, color: T.hi, opacity: caja, letterSpacing: '0.02em'}}>{e.etiqueta ?? ''}</div>
+        {items.map(([nombre, sub], i) => {
+          const k = useIn(6 + i * 14 + (i ? Math.round(0.2 * dur) : 0));
+          const lejos = i === 0 ? -70 : 70;
+          return (
+            <div key={i} style={{position: 'absolute', top: 70, left: i === 0 ? 40 : 496, width: 400, height: 440, borderRadius: T.radius, background: T.card, border: borde(i === 0 ? C.naranja : T.brand, 5), boxShadow: T.shadow,
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22, opacity: k, transform: `translateX(${lejos * (1 - junta) + (i === 0 ? 1 : -1) * 0 }px) translateY(${(1 - k) * 60}px)`}}>
+              <IconoTool tipo={iconos[i]} size={150} color={i === 0 ? T.ink : T.brand} />
+              <div style={{font: `700 96px/1 ${F.display}`, color: i === 0 ? T.hi : T.brand}}>{nombre}</div>
+              <div style={{font: `600 40px/1.1 ${F.body}`, color: T.muted}}>{sub}</div>
+            </div>
+          );
+        })}
+        <div style={{position: 'absolute', left: 468, top: 290, transform: `translate(-50%,-50%) scale(${junta})`, width: 90, height: 90, borderRadius: 45, background: C.naranja, color: C.onAccent, display: 'flex', alignItems: 'center', justifyContent: 'center', font: `700 64px/1 ${F.display}`}}>+</div>
+      </div>
+      <Texto t={e.texto} delay={Math.round(0.7 * dur)} />
+    </Zona>
+  );
+};
+
 const MAPA: Record<string, React.FC<{e: Escena}>> = {
   hook: Hook, puntos: Puntos, codigo: Codigo, terminal: Terminal, web: Web, nube: Nube, ia: IA,
   proyectos: Checklist, checklist: Checklist, mito: Mito, realidad: Realidad, solucion: Realidad, error: ErrorEsc,
   linea: Linea, versus: Versus, cifra: Cifra, pregunta: Pregunta, cta: Cta,
+  mcp: MCP, a2a: A2A, union: Union,
 };
 const TRANSICION = {espacio: () => slide({direction: 'from-right'}), terminal: () => wipe({direction: 'from-left'}), blueprint: () => slide({direction: 'from-bottom'}), tarjetas: () => slide({direction: 'from-right'})};
 

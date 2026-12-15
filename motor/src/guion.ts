@@ -23,7 +23,14 @@ export type Escena = {
   valor?: string;           // cifra: "8 h 45 min"
   a?: {nombre: string; puntos: string[]};  // versus
   b?: {nombre: string; puntos: string[]};
-  camara?: 'completa' | 'burbuja' | 'oculta'; // solo si hay video de Gerardo: completa = cara a pantalla completa
+  // mcp: herramientas [{nombre, icono: caja|calendario|pagos|datos|correo|chat|bodega, via: 'MCP'|'A2A'}], activa (índice consultado), prompt (pregunta del cliente), lineas[0] (respuesta), etiqueta (nombre del agente)
+  // a2a: agentes [A, B], dialogo [{de: 'a'|'b', t, mcp?}], herramientas[0] (la de B, por MCP)
+  // union: items ['MCP|las manos', 'A2A|el idioma'], etiqueta (caja que los junta), texto
+  herramientas?: {nombre: string; icono?: string; via?: string}[];
+  activa?: number;
+  agentes?: string[];
+  dialogo?: {de: 'a' | 'b'; t: string; mcp?: boolean}[];
+  camara?:'completa' | 'burbuja' | 'oculta'; // solo si hay video de Gerardo: completa = cara a pantalla completa
   voz: string;
   seg: number;
 };

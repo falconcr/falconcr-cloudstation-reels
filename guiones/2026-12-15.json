@@ -27,71 +27,106 @@
   },
   {
    "id": "versus",
-   "tipo": "versus",
-   "titulo": "¿Qué conecta *cada uno*?",
-   "a": {
-    "nombre": "MCP",
-    "puntos": [
-     "Agente ↔ herramientas",
-     "Inventario, calendario",
-     "Datos reales del negocio"
-    ]
-   },
-   "b": {
-    "nombre": "A2A",
-    "puntos": [
-     "Agente ↔ otro agente",
-     "Incluso de otra empresa",
-     "Se pasan tareas"
-    ]
-   },
+   "tipo": "mcp",
+   "titulo": "*MCP* a herramientas, *A2A* a agentes",
+   "etiqueta": "Tu agente",
+   "herramientas": [
+    {
+     "nombre": "Inventario",
+     "icono": "caja",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Calendario",
+     "icono": "calendario",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Pagos",
+     "icono": "pagos",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Otro agente",
+     "via": "A2A"
+    }
+   ],
    "voz": "MCP conecta tu agente con herramientas y datos, como tu inventario. A2A conecta agentes entre sí, incluso de otra empresa.",
    "seg": 9
   },
   {
    "id": "mcp",
-   "tipo": "web",
-   "titulo": "MCP: el agente *consulta* tu inventario",
-   "texto": "¿Hay talla M? Responde con el dato real",
-   "nodos": [
-    "Agente de ventas",
-    "Servidor MCP",
-    "Inventario"
+   "tipo": "mcp",
+   "titulo": "MCP: tu agente *consulta* el inventario",
+   "etiqueta": "Agente de ventas",
+   "activa": 0,
+   "prompt": "¿Hay talla M?",
+   "lineas": [
+    "Sí, quedan *4*"
    ],
-   "flechas": [
-    "MCP",
-    "SQL"
+   "herramientas": [
+    {
+     "nombre": "Inventario",
+     "icono": "caja",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Calendario",
+     "icono": "calendario",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Pagos",
+     "icono": "pagos",
+     "via": "MCP"
+    }
    ],
    "voz": "Un cliente pregunta si hay talla M. Tu agente revisa el inventario por MCP y responde con el dato real.",
    "seg": 8
   },
   {
    "id": "a2a",
-   "tipo": "web",
-   "titulo": "A2A: tu agente *negocia* con el proveedor",
-   "texto": "Y el del proveedor usa su propio MCP",
-   "nodos": [
-    "Agente de compras",
-    "Agente proveedor",
-    "Bodega proveedor"
+   "tipo": "a2a",
+   "titulo": "A2A: tu agente *negocia* con otro",
+   "agentes": [
+    "Tus compras",
+    "Proveedor"
    ],
-   "flechas": [
-    "A2A",
-    "MCP"
+   "herramientas": [
+    {
+     "nombre": "Bodega",
+     "icono": "bodega",
+     "via": "MCP"
+    }
+   ],
+   "dialogo": [
+    {
+     "de": "a",
+     "t": "200 camisetas M. ¿Precio?"
+    },
+    {
+     "de": "b",
+     "t": "$4.10 c/u, entrega el viernes",
+     "mcp": true
+    },
+    {
+     "de": "a",
+     "t": "✓ Trato hecho, va la orden"
+    }
    ],
    "voz": "Queda poco stock. Tu agente de compras le pide precio al agente del proveedor por A2A, y ese agente revisa su bodega por MCP.",
    "seg": 9
   },
   {
    "id": "juntos",
-   "tipo": "puntos",
-   "titulo": "Manos y *idioma*: van juntos",
-   "texto": "Desde agosto, en la misma fundación",
-   "claves": [
-    "MCP: las manos",
-    "A2A: el idioma común",
-    "Agentic AI Foundation"
+   "tipo": "union",
+   "titulo": "No compiten: se *suman*",
+   "items": [
+    "MCP|las manos",
+    "A2A|el idioma común"
    ],
+   "etiqueta": "Agentic AI Foundation",
+   "texto": "Desde agosto de 2026, los dos en la *Linux Foundation*",
    "voz": "MCP le da manos al agente; A2A, un idioma común. Desde agosto viven en la misma fundación.",
    "seg": 8
   },
