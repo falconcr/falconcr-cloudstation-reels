@@ -154,7 +154,10 @@ const Subtitulos: React.FC<{props: ReelProps}> = ({props}) => {
   });
   const grupos: Palabra[][] = [];
   let gr: Palabra[] = [];
-  palabras.forEach((p) => { gr.push(p); if (gr.length >= 4 || /[.:,?!]$/.test(p.w)) { grupos.push(gr); gr = []; } });
+  const maxCar = props.camara ? 19 : 99; // con recuadro de cámara: una sola línea, para no tapar al astronauta
+  palabras.forEach((p) => {
+    if (gr.length && [...gr, p].map((x) => x.w).join(' ').length > maxCar) { grupos.push(gr); gr = []; }
+    gr.push(p); if (gr.length >= 4 || /[.:,?!]$/.test(p.w)) { grupos.push(gr); gr = []; } });
   if (gr.length) grupos.push(gr);
   const actual = grupos.find((x) => t >= x[0].s - 0.05 && t <= x[x.length - 1].e + 0.15);
   if (!actual) return null;
@@ -233,7 +236,7 @@ const Rotulo: React.FC<{props: ReelProps}> = ({props}) => {
       </div>
     );
   return (
-    <div style={{position: 'absolute', left: 72, right: 72, top: 1000, opacity: o, transform: `translateY(${(1 - k) * 60}px)`}}>
+    <div style={{position: 'absolute', left: 72, right: 72, bottom: 550, opacity: o, transform: `translateY(${(1 - k) * 60}px)`}}>
       <div style={{display: 'inline-block', background: 'rgba(5,10,28,0.85)', borderLeft: `12px solid ${C.naranja}`, borderRadius: 18, padding: '26px 36px',
         font: `700 ${Math.round(70 * T.escala)}px/1.08 ${T.titleFont}`, color: '#fff', textWrap: 'balance' as any}}><Rich t={e.titulo} color={C.naranja} /></div>
       {e.texto && <div style={{marginTop: 18, font: `700 46px/1.2 ${F.body}`, color: '#e6edff', textShadow: '0 2px 12px rgba(0,0,0,0.8)'}}>{e.texto}</div>}

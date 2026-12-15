@@ -8,8 +8,8 @@
    "id": "hook",
    "tipo": "hook",
    "titulo": "¿Tu agente de IA necesita *MCP* o *A2A*?",
-   "texto": "Es la pregunta equivocada",
-   "voz": "¿Tu agente de IA necesita MCP o A2A? Pregunta equivocada.",
+   "texto": "A2A = Agent to Agent",
+   "voz": "¿Tu agente de IA necesita MCP o Agent to Agent? Pregunta equivocada.",
    "seg": 4
   },
   {
@@ -51,7 +51,7 @@
      "via": "A2A"
     }
    ],
-   "voz": "MCP conecta tu agente con herramientas y datos, como tu inventario. A2A conecta agentes entre sí, incluso de otra empresa.",
+   "voz": "MCP conecta tu agente con herramientas y datos, como tu inventario. Agent to Agent conecta agentes entre sí, incluso de otra empresa.",
    "seg": 9
   },
   {
@@ -114,7 +114,7 @@
      "t": "✓ Trato hecho, va la orden"
     }
    ],
-   "voz": "Queda poco stock. Tu agente de compras le pide precio al agente del proveedor por A2A, y ese agente revisa su bodega por MCP.",
+   "voz": "Queda poco stock. Tu agente de compras le pide precio al agente del proveedor por Agent to Agent, y ese agente revisa su bodega por MCP.",
    "seg": 9
   },
   {
@@ -127,7 +127,7 @@
    ],
    "etiqueta": "Agentic AI Foundation",
    "texto": "Desde agosto de 2026, los dos en la *Linux Foundation*",
-   "voz": "MCP le da manos al agente; A2A, un idioma común. Desde agosto viven en la misma fundación.",
+   "voz": "MCP le da manos al agente; Agent to Agent, un idioma en común. Desde agosto viven en la misma fundación.",
    "seg": 8
   },
   {
@@ -139,7 +139,7 @@
     "Hablar con otros agentes → A2A",
     "La mayoría: MCP primero"
    ],
-   "voz": "Si solo necesita leer tus sistemas, empezá por MCP. Si se coordina con agentes de otros, sumá A2A.",
+   "voz": "Si solo necesita leer tus sistemas, empezá por MCP. Si se coordina con agentes de otros, sumá Agent to Agent.",
    "seg": 8
   },
   {
@@ -151,14 +151,14 @@
     "Tu WhatsApp de clientes",
     "El agente de un proveedor"
    ],
-   "voz": "¿Qué conectarías primero? A, tu inventario. B, tu WhatsApp. C, el agente de un proveedor. Dejá tu opinión.",
+   "voz": "¿Qué conectarías primero? Tu inventario, tu WhatsApp, el agente de un proveedor. Dejanos tu opinión.",
    "seg": 8
   },
   {
    "id": "cta",
    "tipo": "cta",
    "titulo": "Dejá tu *opinión*",
-   "voz": "En Cloud Station te damos más información. Escribinos por WhatsApp.",
+   "voz": "En Cloud Station te damos más información. Unite a nuestra comunidad de WhatsApp.",
    "seg": 4
   }
  ]

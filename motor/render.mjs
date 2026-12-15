@@ -19,7 +19,7 @@ if (stills) {
   }
 } else {
   const tmp = out.replace(/\.mp4$/, '.tmp.mp4');
-  await renderMedia({serveUrl, composition, codec: 'h264', inputProps, browserExecutable, outputLocation: tmp, crf: 20, x264Preset: 'veryfast', concurrency: 2,
+  await renderMedia({serveUrl, composition, codec: 'h264', inputProps, browserExecutable, outputLocation: tmp, crf: 20, x264Preset: 'veryfast', concurrency: 2, offthreadVideoCacheSizeInBytes: 256 * 1024 * 1024, offthreadVideoThreads: 1,
     onProgress: ({progress}) => { if (Math.round(progress * 100) % 20 === 0) process.stdout.write(`${Math.round(progress * 100)}% `); }});
   fs.renameSync(tmp, out);
 }
