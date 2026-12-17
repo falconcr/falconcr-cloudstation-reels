@@ -42,3 +42,5 @@ export const ESTILO: Estilo = d.estilo ?? 'espacio';
 export const FORMATO: string = d.formato ?? 'lista';
 export const guion: Escena[] = d.escenas as Escena[];
 export const WHATSAPP = '+506 8339 3375';
+// Comunidad de WhatsApp: va en el cierre de todos los videos (QR en public/qr-comunidad.png)
+export const COMUNIDAD = 'https://chat.whatsapp.com/BfxfN6J8qDvEsu8GfMtpXE';

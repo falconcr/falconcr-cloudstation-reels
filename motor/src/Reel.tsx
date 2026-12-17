@@ -6,6 +6,17 @@ import {fade} from '@remotion/transitions/fade';
 import {wipe} from '@remotion/transitions/wipe';
 import {C, F, FPS, TRANS, T, setEstilo, Estilo} from './brand';
 import {guion as guionBase, Escena, SERIE, PILAR, WHATSAPP, ESTILO} from './guion';
+
+// Tarjeta "Unite a la comunidad" con el QR de WhatsApp: va en todos los cierres
+const Comunidad: React.FC<{qr: number; o?: number; k?: number}> = ({qr, o = 1, k = 1}) => (
+  <div style={{display: 'flex', alignItems: 'center', gap: 32, background: 'rgba(11,21,51,0.55)', border: '3px solid rgba(255,255,255,0.35)', borderRadius: 32, padding: 24, opacity: o, transform: `translateY(${(1 - k) * 40}px)`}}>
+    <Img src={staticFile('qr-comunidad.png')} style={{width: qr, height: qr, borderRadius: 18, flex: 'none'}} />
+    <div style={{textAlign: 'left', paddingRight: 12}}>
+      <div style={{font: `700 ${Math.round(qr * 0.21)}px/1.02 ${F.display}`, color: '#ffffff'}}>Unite a la <span style={{color: C.naranja}}>comunidad</span></div>
+      <div style={{font: `600 ${Math.round(qr * 0.135)}px/1.25 ${F.body}`, color: '#c7d2fe', marginTop: 10}}>de WhatsApp de Cloud Station<br />Escaneá el código</div>
+    </div>
+  </div>
+);
 import {Astronauta} from './Astronauta';
 
 type Palabra = {w: string; s: number; e: number};
@@ -161,9 +172,9 @@ const Subtitulos: React.FC<{props: ReelProps}> = ({props}) => {
   if (gr.length) grupos.push(gr);
   const actual = grupos.find((x) => t >= x[0].s - 0.05 && t <= x[x.length - 1].e + 0.15);
   if (!actual) return null;
-  // con video, el cierre lleva la tarjeta de WhatsApp en ese lugar
+  // el cierre lleva su propia tarjeta de WhatsApp y el QR de la comunidad en ese lugar
   const iEsc = Math.max(0, s.filter((x) => f >= x).length - 1);
-  if (props.camara && g[iEsc].tipo === 'cta') return null;
+  if (g[iEsc].tipo === 'cta') return null;
   const conRecuadro = !!props.camara && modoDe(g[iEsc], iEsc, g.length) === 'burbuja';
   const k = Math.min(1, (t - actual[0].s + 0.05) * 8);
   return (
@@ -226,13 +237,14 @@ const Rotulo: React.FC<{props: ReelProps}> = ({props}) => {
   const o = Math.min(k, sal);
   if (e.tipo === 'cta')
     return (
-      <div style={{position: 'absolute', left: 72, right: 72, top: 1150, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, opacity: o, transform: `translateY(${(1 - k) * 60}px)`}}>
-        <Img src={staticFile('logo-horizontal-blanco.png')} style={{width: 520}} />
-        <div style={{background: C.naranja, color: C.onAccent, borderRadius: 28, padding: '26px 44px', textAlign: 'center'}}>
-          <div style={{font: `700 36px/1 ${F.body}`}}>Escribinos por WhatsApp</div>
-          <div style={{font: `700 76px/1.1 ${F.display}`, marginTop: 10}}>{WHATSAPP}</div>
+      <div style={{position: 'absolute', left: 60, right: 60, top: 930, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, opacity: o, transform: `translateY(${(1 - k) * 60}px)`}}>
+        <Img src={staticFile('logo-horizontal-blanco.png')} style={{width: 460}} />
+        <div style={{background: C.naranja, color: C.onAccent, borderRadius: 28, padding: '22px 40px', textAlign: 'center'}}>
+          <div style={{font: `700 34px/1 ${F.body}`}}>Escribinos por WhatsApp</div>
+          <div style={{font: `700 70px/1.1 ${F.display}`, marginTop: 8}}>{WHATSAPP}</div>
         </div>
-        <div style={{font: `500 34px/1 ${F.mono}`, color: '#fff'}}>@cloudstation.sh · @gelopfalcon</div>
+        <Comunidad qr={240} />
+        <div style={{font: `500 32px/1 ${F.mono}`, color: '#fff', textShadow: '0 2px 10px rgba(0,0,0,0.8)'}}>@cloudstation.sh · @gelopfalcon</div>
       </div>
     );
   return (
@@ -593,19 +605,20 @@ const Pregunta: React.FC<{e: Escena}> = ({e}) => {
 
 // ---------- cierre ----------
 const Cta: React.FC<{e: Escena}> = ({e}) => {
-  const a = useIn(0), b = useIn(10), c = useIn(22), d = useIn(34);
+  const a = useIn(0), b = useIn(10), c = useIn(22), q = useIn(34), d = useIn(44);
   return (
     <AbsoluteFill style={{background: C.azul}}>
-      <div style={{position: 'absolute', top: 220, left: 72, right: 72, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 60, textAlign: 'center'}}>
-        <Img src={staticFile('logo-horizontal-blanco.png')} style={{width: 760, opacity: a, transform: `scale(${0.9 + 0.1 * a})`}} />
-        <div style={{font: `700 92px/1 ${F.display}`, color: '#fff', opacity: b, transform: `translateY(${(1 - b) * 40}px)`}}><Rich t={e.titulo || 'Cursos de cloud, software e *IA*'} color={C.naranja} /></div>
-        <div style={{background: C.naranja, color: C.onAccent, borderRadius: 32, padding: '40px 56px', opacity: c, transform: `scale(${c})`}}>
-          <div style={{font: `700 40px/1 ${F.body}`}}>Escribinos por WhatsApp</div>
-          <div style={{font: `700 84px/1.1 ${F.display}`, marginTop: 14}}>{WHATSAPP}</div>
+      <div style={{position: 'absolute', top: 170, left: 72, right: 72, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44, textAlign: 'center'}}>
+        <Img src={staticFile('logo-horizontal-blanco.png')} style={{width: 640, opacity: a, transform: `scale(${0.9 + 0.1 * a})`}} />
+        <div style={{font: `700 84px/1 ${F.display}`, color: '#fff', opacity: b, transform: `translateY(${(1 - b) * 40}px)`}}><Rich t={e.titulo || 'Cursos de cloud, software e *IA*'} color={C.naranja} /></div>
+        <div style={{background: C.naranja, color: C.onAccent, borderRadius: 32, padding: '34px 52px', opacity: c, transform: `scale(${c})`}}>
+          <div style={{font: `700 38px/1 ${F.body}`}}>Escribinos por WhatsApp</div>
+          <div style={{font: `700 80px/1.1 ${F.display}`, marginTop: 12}}>{WHATSAPP}</div>
         </div>
-        <div style={{font: `500 40px/1.4 ${F.mono}`, color: '#fff', opacity: d}}>@cloudstation.sh · @gelopfalcon<br />cloudstation.sh</div>
+        <Comunidad qr={250} o={q} k={q} />
+        <div style={{font: `500 36px/1.4 ${F.mono}`, color: '#fff', opacity: d}}>@cloudstation.sh · @gelopfalcon<br />cloudstation.sh</div>
       </div>
-      <Star x={110} y={1180} s={80} delay={30} /><Star x={900} y={1100} s={60} delay={38} />
+      <Star x={90} y={1560} s={70} delay={30} /><Star x={930} y={110} s={56} delay={38} />
     </AbsoluteFill>
   );
 };
