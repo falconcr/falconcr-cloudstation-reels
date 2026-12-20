@@ -154,6 +154,12 @@
    "tema": "MCP vs A2A: no compiten, se complementan",
    "formato": "versus",
    "estilo": "espacio"
+  },
+  {
+   "fecha": "2026-12-22",
+   "tema": "Comunicación multiagente: cuándo un solo agente ya no alcanza",
+   "formato": "mito",
+   "estilo": "terminal"
   }
  ]
 }
