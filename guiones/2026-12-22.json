@@ -1,0 +1,155 @@
+{
+ "serie": "AGENTES",
+ "pilar": "IA",
+ "estilo": "terminal",
+ "formato": "mito",
+ "escenas": [
+  {
+   "id": "hook",
+   "tipo": "hook",
+   "titulo": "¿Un solo agente de IA para *todo* tu negocio?",
+   "texto": "Ventas, soporte y facturas",
+   "voz": "¿Un solo agente de IA para todo tu negocio? Pensalo dos veces.",
+   "seg": 4
+  },
+  {
+   "id": "mito",
+   "tipo": "mito",
+   "titulo": "Un agente que haga *todo* es más fácil",
+   "veredicto": "MITO",
+   "camara": "completa",
+   "voz": "Dicen que es más fácil. Mito. Y lo peor: el enredo lo ve tu cliente.",
+   "seg": 6
+  },
+  {
+   "id": "enredo",
+   "tipo": "terminal",
+   "titulo": "Un reclamo… y contesta con una *promo*",
+   "lineas": [
+    "$ tail -f agente-unico.log",
+    "cliente: me cobraron doble",
+    "✗ responde: ¡hay 20% off!",
+    "✗ cobro doble: sin revisar",
+    "■ reclamo sin resolver"
+   ],
+   "voz": "Un cliente escribe: me cobraron doble. Tu agente, que también vende, le contesta con una promoción.",
+   "seg": 7
+  },
+  {
+   "id": "carga",
+   "tipo": "mcp",
+   "titulo": "Demasiado para *un* solo agente",
+   "etiqueta": "Agente único",
+   "herramientas": [
+    {
+     "nombre": "Inventario",
+     "icono": "caja",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Correo",
+     "icono": "correo",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Facturas",
+     "icono": "datos",
+     "via": "MCP"
+    },
+    {
+     "nombre": "Pagos",
+     "icono": "pagos",
+     "via": "MCP"
+    }
+   ],
+   "voz": "¿Por qué? Entre más instrucciones y herramientas le cargás, más fácil se confunde.",
+   "seg": 6
+  },
+  {
+   "id": "equipo",
+   "tipo": "mcp",
+   "titulo": "Mejor un *equipo* de especialistas",
+   "etiqueta": "Coordinador",
+   "herramientas": [
+    {
+     "nombre": "Ventas",
+     "via": "A2A"
+    },
+    {
+     "nombre": "Soporte",
+     "via": "A2A"
+    },
+    {
+     "nombre": "Facturas",
+     "via": "A2A"
+    }
+   ],
+   "voz": "La realidad: rinde más un equipo. Un coordinador lee el mensaje y lo pasa al especialista: ventas, soporte o facturas.",
+   "seg": 8
+  },
+  {
+   "id": "reclamo",
+   "tipo": "a2a",
+   "titulo": "El *mismo* reclamo, bien atendido",
+   "agentes": [
+    "Coordinador",
+    "Facturas"
+   ],
+   "herramientas": [
+    {
+     "nombre": "Pagos",
+     "icono": "pagos",
+     "via": "MCP"
+    }
+   ],
+   "dialogo": [
+    {
+     "de": "a",
+     "t": "¿Cobro doble, pedido 318?"
+    },
+    {
+     "de": "b",
+     "t": "Sí, dos cobros de $25",
+     "mcp": true
+    },
+    {
+     "de": "a",
+     "t": "✓ Reembolso a aprobación"
+    }
+   ],
+   "voz": "Mismo reclamo: el agente de facturas revisa los pagos, confirma el cobro doble y el reembolso pasa a aprobación.",
+   "seg": 8
+  },
+  {
+   "id": "cuando",
+   "tipo": "checklist",
+   "titulo": "¿Un agente o *varios*?",
+   "items": [
+    "Mezcla temas → dividí",
+    "Falla al sumar tareas → dividí",
+    "Hace bien una cosa → dejalo"
+   ],
+   "voz": "¿Cuándo dividirlo? Si mezcla temas o falla más con cada tarea nueva. Si hace bien una sola cosa, dejalo así.",
+   "seg": 8
+  },
+  {
+   "id": "pregunta",
+   "tipo": "pregunta",
+   "titulo": "¿Qué *especialista* pondrías primero?",
+   "items": [
+    "Ventas",
+    "Soporte",
+    "Facturas"
+   ],
+   "voz": "¿Qué especialista pondrías primero? A, ventas. B, soporte. C, facturas. Dejanos tu opinión.",
+   "seg": 7
+  },
+  {
+   "id": "cta",
+   "tipo": "cta",
+   "titulo": "Dejá tu *opinión*",
+   "voz": "En Cloud Station te damos más información. Escribinos por WhatsApp o unite a nuestra comunidad.",
+   "seg": 6
+  }
+ ]
+}
